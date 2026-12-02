@@ -6,7 +6,7 @@
 <title>DJ Daksh — Loud on Purpose</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Archivo:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a gig poster that heckles you — loud, sweaty, cheeky, never corporate
    IDEA: a xeroxed punk flyer stapled over a cinematic club video (ref: Tiesto Show layout)
@@ -28,15 +28,6 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.09;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-
-/* stage parallax + player */
-$$('.stage').forEach(st=>{
-  st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);st.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
-  st.addEventListener('pointerleave',()=>{st.style.setProperty('--px',0);st.style.setProperty('--py',0)});
-  st.querySelector('.st-cut').addEventListener('click',()=>{st.classList.remove('bounce');void st.offsetWidth;st.classList.add('bounce');beep(70,.3,'sine',.15)});
-  const pill=st.querySelector('.st-pill'),b=pill.querySelector('button');
-  b.addEventListener('click',e=>{e.stopPropagation();const on=pill.classList.toggle('on');b.textContent=on?'❚❚':'▶';if(on){let n=0;const t=setInterval(()=>{if(!pill.classList.contains('on')||n++>15)return clearInterval(t);n%2?hat():beep(55,.18,'sine',.2)},230)}});
-});
 
 /* cursor */
 .cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;z-index:200;pointer-events:none;display:none;
@@ -148,34 +139,50 @@ linear-gradient(135deg,#ff2d1a33,transparent 60%),repeating-linear-gradient(45de
 .stat:hover b{color:var(--red);transform:skewX(-8deg)}
 .stat span{font-size:14px;color:var(--dim)}
 
-/* STAGE: cut-out portrait over his name */
-.stage{position:relative;aspect-ratio:4/5;isolation:isolate;container-type:inline-size;overflow:visible;--px:0;--py:0;transition:transform .5s cubic-bezier(.2,.9,.2,1);transform:perspective(1100px) rotateY(calc(var(--px)*5deg)) rotateX(calc(var(--py)*-4deg))}
-.stage>*{transition:transform .5s cubic-bezier(.2,.9,.2,1)}
-.st-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#ff2d1a40,transparent 62%),repeating-radial-gradient(circle at 50% 120%,#efe6d20a 0 2px,transparent 2px 14px),#141110;border:2px solid var(--line)}
-.st-sun{position:absolute;z-index:0;left:50%;top:22%;width:58%;aspect-ratio:1;border-radius:50%;background:var(--red);transform:translate(calc(-50% + var(--px)*-10px),calc(var(--py)*-8px));box-shadow:0 0 80px #ff2d1a88}
-.st-sun::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed #efe6d255;animation:spin 18s linear infinite}
-.st-name{position:absolute;z-index:1;left:50%;top:44%;font:clamp(72px,18cqw,230px)/1 var(--d);letter-spacing:.02em;color:var(--ink);white-space:nowrap;pointer-events:none;transform:translate(calc(-50% + var(--px)*-26px),calc(-50% + var(--py)*-12px))}
-.st-name.ln{z-index:3;color:transparent;-webkit-text-stroke:1.5px #efe6d2aa}
-.st-cut{position:absolute;z-index:2;left:50%;bottom:0;height:94%;width:auto;max-width:none;object-fit:contain;transform:translateX(calc(-50% + var(--px)*16px)) translateY(calc(var(--py)*6px));filter:drop-shadow(0 30px 30px #000) drop-shadow(-10px 0 0 #ff2d1a55);-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);cursor:inherit}
-.st-cut:hover{filter:drop-shadow(0 30px 30px #000) drop-shadow(-14px 0 0 #ff2d1a) drop-shadow(14px 0 0 #00f0ff66)}
-.st-scr{position:absolute;z-index:4;left:2%;top:50%;font:clamp(44px,16cqw,110px)/1 var(--s);color:var(--red);text-shadow:4px 4px 0 #000;transform:rotate(-10deg) translate(calc(var(--px)*34px),calc(var(--py)*20px));pointer-events:none}
-.st-side{position:absolute;z-index:4;right:6px;top:50%;writing-mode:vertical-rl;font:13px var(--d);letter-spacing:.2em;color:var(--dim);transform:translateY(-50%)}
-.st-side b{color:var(--ink)}
-.st-pill{position:absolute;z-index:5;left:50%;bottom:5%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border:1px solid #efe6d244;border-radius:999px;background:#0c0b0acc;backdrop-filter:blur(8px);white-space:nowrap;box-shadow:0 10px 30px #000a}
-.st-pill .vy{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,var(--hi) 0 18%,#111 20% 40%,#2a2a2a 41% 43%,#111 44%);animation:spin 2s linear infinite;animation-play-state:paused}
-.st-pill.on .vy{animation-play-state:running}
-.st-pill small{display:block;font:600 11px var(--b);color:var(--dim)}
-.st-pill b{font:16px var(--d);letter-spacing:.03em}
-.eq{display:flex;gap:3px;align-items:flex-end;height:20px}
-.eq i{width:3px;height:30%;background:var(--red);border-radius:2px}
+/* STAGE: bust portrait with brush-script name (ref: CB Music homepage) */
+.stage{position:relative;aspect-ratio:4/5;isolation:isolate;container-type:inline-size;--px:0;--py:0}
+.stage>*{transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.st-bg{position:absolute;inset:-6% -8%;z-index:0;pointer-events:none;
+background:radial-gradient(ellipse 60% 55% at 22% 70%,#ff2d1a3a,transparent 70%),radial-gradient(ellipse 55% 50% at 80% 20%,#efe6d20d,transparent 70%),radial-gradient(ellipse 50% 45% at 50% 45%,#2a1d1a,transparent 75%);
+-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 55%,transparent);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 55%,transparent)}
+.st-smoke{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .48  0 0 0 1.6 -.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E") center/cover;
+-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 30%,transparent);mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 30%,transparent);animation:smoke 18s ease-in-out infinite alternate}
+@keyframes smoke{to{transform:scale(1.15) translate(3%,-2%)}}
+.st-glow{position:absolute;z-index:1;left:22%;right:22%;top:18%;bottom:20%;border-radius:50%;background:radial-gradient(closest-side,#ff2d1a55,transparent);filter:blur(30px);transform:translate(calc(var(--px)*-8px),0)}
+.st-cut{position:absolute;z-index:2;left:50%;bottom:10%;height:80%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--px)*10px)) translateY(calc(var(--py)*6px));
+-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+.st-name{position:absolute;z-index:1;left:50%;top:58%;font:clamp(80px,30cqw,250px)/1 'Kaushan Script',var(--s);color:var(--ink);white-space:nowrap;pointer-events:none;letter-spacing:-.01em;
+transform:translate(calc(-50% + var(--px)*-22px),calc(-50% + var(--py)*-10px)) rotate(-6deg);text-shadow:0 6px 30px #0008}
+.st-name.st-front{z-index:3;--mk:linear-gradient(90deg,#000 calc(var(--m1,34%) - 2%),transparent var(--m1,34%),transparent var(--m2,50%),#000 calc(var(--m2,50%) + 2%));-webkit-mask-image:var(--mk);mask-image:var(--mk)}
+.st-tag{position:absolute;z-index:4;left:54%;top:45%;font:600 clamp(9px,2.2cqw,13px)/1 var(--b);letter-spacing:.45em;color:var(--ink);white-space:nowrap;transform:translate(calc(var(--px)*-16px),0)}
+.st-follow{position:absolute;z-index:4;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.st-follow a{width:26px;height:26px;display:grid;place-items:center;border-radius:4px;transition:.2s}
+.st-follow a:hover{background:var(--red);transform:scale(1.2) rotate(-8deg)}
+.st-follow svg{width:14px;height:14px;fill:var(--ink)}
+.st-follow span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px var(--b);letter-spacing:.35em;color:var(--dim);margin-top:6px}
+.st-year{position:absolute;z-index:4;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.st-year i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #ff2d1a33;position:relative}
+.st-year i::after{content:"";position:absolute;left:50%;top:14px;width:2px;height:18px;background:var(--red);transform:translateX(-50%)}
+.st-year b{writing-mode:vertical-rl;font:clamp(18px,4cqw,26px) var(--d);letter-spacing:.06em;margin-top:18px}
+.st-year small{writing-mode:vertical-rl;font:600 11px var(--b);color:var(--dim);letter-spacing:.1em}
+.st-bar{position:absolute;z-index:5;left:14%;right:14%;bottom:6%;height:52px;border-radius:999px;background:#efe6d20a;display:flex;justify-content:center;align-items:center}
+.st-pill{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 6px;border-radius:999px;background:linear-gradient(90deg,#1c1816,#ff2d1a);box-shadow:0 10px 30px #000a;white-space:nowrap}
+.st-pill .av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--ink);flex:none}
+.st-pill .av img{object-position:50% 12%}
+.st-pill.on .av{animation:spin 3s linear infinite}
+.st-pill small{display:block;font:600 11px var(--b);color:#efe6d2aa}
+.st-pill b{font:15px var(--d);letter-spacing:.03em}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3px;height:30%;background:var(--ink);border-radius:2px}
 .st-pill.on .eq i{animation:eq .7s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.5s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
 @keyframes eq{from{height:20%}to{height:100%}}
-.st-pill button{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font:14px var(--d);display:grid;place-items:center;transition:.2s}
-.st-pill button:hover{background:var(--red);color:var(--ink);transform:scale(1.15)}
-.stage .sticker{z-index:6;right:6px!important}
+.st-pill button{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:13px var(--d);display:grid;place-items:center;transition:.2s}
+.st-pill button:hover{transform:scale(1.15) rotate(8deg)}
 .stage.bounce .st-cut{animation:bob .5s cubic-bezier(.3,2,.4,1)}
-@keyframes bob{50%{transform:translateX(-50%) translateY(-16px) rotate(-2deg)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-14px)}}
+@media(max-width:600px){.st-tag{left:44%;letter-spacing:.3em}.st-bar{left:4%;right:4%}.st-follow,.st-year{display:none}}
 
 /* WORK */
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:28px 22px}
@@ -353,14 +360,15 @@ main{margin-left:0;padding-bottom:56px}
       <p class="lead">Daksh reads a room like a bouncer reads a fake ID — fast and without mercy. Clubs, rooftops, sangeets, brand launches: if there's a floor, he'll fill it, then make it beg for one more track.</p>
       <div class="chips"><a class="btn" href="#work">See the damage</a><a class="btn ghost" href="#contact">Book a set</a></div>
     </div>
-    <div class="stage" data-cur>
-      <div class="st-bg"></div><div class="st-sun"></div>
-      <div class="st-name" aria-hidden="true">DAKSH</div>
-      <img class="st-cut" src="assets/d1-cut.webp" alt="DJ Daksh with headphones round his neck">
-      <div class="st-name ln" aria-hidden="true">DAKSH</div>
-      <div class="st-scr" aria-hidden="true">dj</div>
-      <div class="st-side"><b>FOLLOW</b> · @DJDAKSH</div>
-      <div class="st-pill"><span class="vy"></span><span><small>Now spinning</small><b>Midnight Mayhem (live)</b></span><span class="eq"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="Play or pause">▶</button></div>
+    <div class="stage" style="--m1:36%;--m2:52%">
+      <div class="st-bg"></div><div class="st-smoke"></div><div class="st-glow"></div>
+      <div class="st-name" aria-hidden="true">Daksh</div>
+      <img class="st-cut" src="assets/b3-cut.webp" alt="DJ Daksh in sunglasses with headphones round his neck" data-cur>
+      <div class="st-name st-front" aria-hidden="true">Daksh</div>
+      <div class="st-tag">LIVE · MUMBAI</div>
+      <div class="st-follow"><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4z"/></svg></a><a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a><a href="https://open.spotify.com/" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zm5.5 17.3a.7.7 0 01-1 .3c-2.8-1.7-6.4-2.1-10.6-1.2a.7.7 0 11-.3-1.5c4.6-1 8.5-.6 11.6 1.4.4.2.5.6.3 1zm1.5-3.3a.9.9 0 01-1.3.3c-3.2-2-8-2.5-11.8-1.4a.9.9 0 01-.5-1.8c4.3-1.3 9.6-.7 13.3 1.6.4.3.5.8.3 1.3zm.1-3.4C15.3 8.4 8.9 8.2 5.2 9.3a1.1 1.1 0 01-.7-2.1c4.3-1.3 11.3-1 15.7 1.6a1.1 1.1 0 01-1.1 1.8z"/></svg></a><span>FOLLOW</span></div>
+      <div class="st-year"><i></i><b>2026</b><small>| 12</small></div>
+      <div class="st-bar"><div class="st-pill"><span class="av"><img src="assets/b3-av.jpg" alt=""></span><span><small>Latest mix</small><b>Midnight Mayhem (live)</b></span><span class="eq"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="Play or pause">▶</button></div></div>
     </div>
   </div>
   <div class="band" style="padding-top:0">
@@ -388,15 +396,15 @@ main{margin-left:0;padding-bottom:56px}
 <!-- ABOUT -->
 <section class="page" id="p-about">
   <div class="band ab">
-    <div class="stage" data-cur>
-      <div class="st-bg"></div><div class="st-sun"></div>
-      <div class="st-name" aria-hidden="true">DAKSH</div>
-      <img class="st-cut" src="assets/d2-cut.webp" alt="DJ Daksh posing in a floral shirt">
-      <div class="st-name ln" aria-hidden="true">DAKSH</div>
-      <div class="st-scr" aria-hidden="true">pre-drop</div>
-      <div class="st-side"><b>EST.</b> · MUMBAI</div>
-      <span class="sticker" style="--r:10deg;right:-10px;top:14%">100% NO REQUESTS*</span>
-      <div class="st-pill"><span class="vy"></span><span><small>Now spinning</small><b>Sangeet Gone Feral</b></span><span class="eq"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="Play or pause">▶</button></div>
+    <div class="stage" style="--m1:40%;--m2:58%">
+      <div class="st-bg"></div><div class="st-smoke"></div><div class="st-glow"></div>
+      <div class="st-name" aria-hidden="true">Daksh</div>
+      <img class="st-cut" src="assets/b2-cut.webp" alt="DJ Daksh in profile, sunglasses on" data-cur>
+      <div class="st-name st-front" aria-hidden="true">Daksh</div>
+      <div class="st-tag">EST. · BOMBAY</div>
+      <div class="st-follow"><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4z"/></svg></a><a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a><a href="https://open.spotify.com/" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zm5.5 17.3a.7.7 0 01-1 .3c-2.8-1.7-6.4-2.1-10.6-1.2a.7.7 0 11-.3-1.5c4.6-1 8.5-.6 11.6 1.4.4.2.5.6.3 1zm1.5-3.3a.9.9 0 01-1.3.3c-3.2-2-8-2.5-11.8-1.4a.9.9 0 01-.5-1.8c4.3-1.3 9.6-.7 13.3 1.6.4.3.5.8.3 1.3zm.1-3.4C15.3 8.4 8.9 8.2 5.2 9.3a1.1 1.1 0 01-.7-2.1c4.3-1.3 11.3-1 15.7 1.6a1.1 1.1 0 01-1.1 1.8z"/></svg></a><span>FOLLOW</span></div>
+      <div class="st-year"><i></i><b>DAKSH</b><small>| DJ</small></div>
+      <div class="st-bar"><div class="st-pill"><span class="av"><img src="assets/b2-av.jpg" alt=""></span><span><small>Latest mix</small><b>Sangeet Gone Feral</b></span><span class="eq"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="Play or pause">▶</button></div></div>
     </div>
     <div>
       <span class="scr">the origin story (abridged)</span>
